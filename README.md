@@ -26,8 +26,7 @@ No TP4, foi implementado o classificador de intenções com TF-IDF e LogisticReg
 ```text
 .github/workflows/testes.yml  Pipeline de CI com os testes
 data/                         Dataset em CSV
-eda/eda_tp3.ipynb             Notebook com o EDA completo do TP1, TP2 e TP3
-eda/classificacao_tp4.ipynb   Classificação, avaliação e documentação do TP4
+eda/eda_tp3.ipynb             Notebook com o EDA completo do TP1, TP2, TP3 e TP4
 agente/                       Agente de atendimento e dependências
 fastapi/
   main.py                     Entrada da aplicação
@@ -52,7 +51,7 @@ Recomendamos Python 3.12, versão utilizada no desenvolvimento do TP4.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r fastapi/requirements.txt -r eda/requirements.txt -r agente/requirements.txt
+pip install -r fastapi/requirements.txt -r requirements-eda.txt -r agente/requirements.txt
 ```
 
 No Windows, a ativação do ambiente é feita com:
@@ -184,7 +183,7 @@ cd eda
 jupyter notebook eda_tp3.ipynb
 ```
 
-O notebook contém inspeção, qualidade, limpeza, análises univariada e multivariada, correlações, associações categóricas, outliers, dois testes de hipótese Mann-Whitney e conclusões. No TP3, foram adicionadas a regressão linear com R², RMSE, Residual Plot e Q-Q Plot (seção 9) e a formalização do problema de classificação (seção 10).
+O notebook contém inspeção, qualidade, limpeza, análises univariada e multivariada, correlações, associações categóricas, outliers, dois testes de hipótese Mann-Whitney e conclusões. No TP3, foram adicionadas a regressão linear com R², RMSE, Residual Plot e Q-Q Plot (seção 9) e a formalização do problema de classificação (seção 10). No TP4, incorporamos a classificação de intenções com TF-IDF e regressão logística, a avaliação do modelo, a otimização com GridSearchCV e o agente de atendimento (seção 11).
 
 ## OWASP ZAP
 
@@ -217,7 +216,7 @@ utilizando o OpenAI Agents SDK.
 
 ### Estrutura adicionada no TP4
 
-- `eda/classificacao_tp4.ipynb`: treinamento, avaliação e documentação.
+- `eda/eda_tp3.ipynb` (seção 11): treinamento, avaliação e documentação do TP4.
 - `fastapi/ml/classificador.joblib`: pipeline treinado.
 - `fastapi/routes/classificacao.py`: endpoint de classificação.
 - `agente/agente_atendimento.py`: agente de atendimento.

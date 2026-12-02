@@ -9,6 +9,7 @@ from models.predicao import (
     PredictionPublica,
     SaidaPredicao,
 )
+from routes.classificacao import modelo
 from security.autenticacao import validar_token
 
 
@@ -20,9 +21,9 @@ router = APIRouter()
     response_model=SaidaPredicao,
     summary="Prevê a intenção de uma mensagem",
     description=(
-        "Recebe o texto de uma mensagem de atendimento e registra a prediction "
-        "para o usuário autenticado. Exige token Bearer. "
-        "Enquanto o modelo não é treinado, a intenção retornada é fixa."
+        "Recebe o texto de uma mensagem de atendimento, classifica a intenção "
+        "com o modelo treinado e registra a prediction para o usuário "
+        "autenticado. Exige token Bearer."
     ),
     responses={
         401: {"description": "Token ausente, inválido ou expirado"},
@@ -39,7 +40,8 @@ def prever_intencao(
             Depends(get_session)
         ],
 ):
-    intencao = "Refund request"
+    probabilidades = modelo.predict_proba([entrada.texto])[0]
+    intencao = str(modelo.classes_[probabilidades.argmax()])
 
     prediction = Prediction(
         texto=entrada.texto,
